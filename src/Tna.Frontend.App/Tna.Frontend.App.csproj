@@ -3,7 +3,6 @@
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <RootNamespace>Tna</RootNamespace>
-    <CodeAnalysisRuleSet>..\..\Analyzers.ruleset</CodeAnalysisRuleSet>
     <OverrideHtmlAssetPlaceholders>true</OverrideHtmlAssetPlaceholders>
     <!-- 端末の言語によらず ja-JP で動かすので、日本語を含む ICU のファイルに固定する -->
     <BlazorIcuDataFileName>icudt_CJK.dat</BlazorIcuDataFileName>
