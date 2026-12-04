@@ -39,29 +39,20 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="NSwag.MSBuild" Version="14.7.1">
+    <PackageReference Include="NSwag.MSBuild" Version="14.8.0">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
   </ItemGroup>
 
   <!-- 文書ごとに型を作る -->
-  <Target Name="GenerateContracts"
-          BeforeTargets="BeforeCompile;CoreCompile"
-          Inputs="%(ContractsDocument.Identity);%(ContractsDocument.Settings);@(DtoTemplate);$(MSBuildProjectFullPath)"
-          Outputs="%(ContractsDocument.CodeFile)">
+  <Target Name="GenerateContracts" BeforeTargets="BeforeCompile;CoreCompile" Inputs="%(ContractsDocument.Identity);%(ContractsDocument.Settings);@(DtoTemplate);$(MSBuildProjectFullPath)" Outputs="%(ContractsDocument.CodeFile)">
     <MakeDir Directories="$(GeneratedDirectory)" />
-    <Exec Command="$(NSwagExe_Net100) run %(ContractsDocument.Settings) &quot;/variables:Input=%(ContractsDocument.Identity),Output=%(ContractsDocument.CodeFile),TemplateDirectory=$(DtoTemplateDirectory.TrimEnd('\'))&quot;"
-          WorkingDirectory="$(MSBuildProjectDirectory)"
-          StandardOutputImportance="low" />
+    <Exec Command="$(NSwagExe_Net100) run %(ContractsDocument.Settings) &quot;/variables:Input=%(ContractsDocument.Identity),Output=%(ContractsDocument.CodeFile),TemplateDirectory=$(DtoTemplateDirectory.TrimEnd('\'))&quot;" WorkingDirectory="$(MSBuildProjectDirectory)" StandardOutputImportance="low" />
   </Target>
 
   <!-- 文書のすべての型を載せた JSON のソース生成のコンテキスト。反射で読み書きしないため -->
-  <Target Name="GenerateJsonContext"
-          BeforeTargets="BeforeCompile;CoreCompile"
-          AfterTargets="GenerateContracts"
-          Inputs="%(ContractsDocument.CodeFile);$(MSBuildProjectFullPath)"
-          Outputs="%(ContractsDocument.ContextFile)">
+  <Target Name="GenerateJsonContext" BeforeTargets="BeforeCompile;CoreCompile" AfterTargets="GenerateContracts" Inputs="%(ContractsDocument.CodeFile);$(MSBuildProjectFullPath)" Outputs="%(ContractsDocument.ContextFile)">
     <GenerateJsonContext SourceFile="%(ContractsDocument.CodeFile)" OutputFile="%(ContractsDocument.ContextFile)" Namespace="%(ContractsDocument.Namespace)" ContextName="%(ContractsDocument.ContextName)" />
   </Target>
 
